@@ -297,6 +297,8 @@ def page(cfg, cards, full, web, poster, dur, vsize, zip_all, zip_img):
     mins, secs = divmod(round(dur), 60)
     facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in cfg["facts"])
     links = " · ".join(f'<a href="{e(u)}" rel="noopener">{e(t)}</a>' for t, u in cfg["links"])
+    kits = "".join(f'<a href="/{slug}/press/"{" aria-current=\"page\"" if g is cfg else ""}>{e(g["name"])}</a>'
+                   for slug, g in GAMES.items())
     sections = []
     for title, row in cards:
         items = []
@@ -315,14 +317,32 @@ def page(cfg, cards, full, web, poster, dur, vsize, zip_all, zip_img):
 <title>{e(name)} Press Kit</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="{e(name)} press kit: trailer, key art, screenshots and logo.">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
-  :root {{ --bg:#14161c; --card:#1f2229; --text:#eef0f4; --muted:#a3a9b6; --accent:#ffb627; }}
+  /* Colours and header follow the dark theme of ukgames.games (assets/site.css). */
+  :root {{ --bg:#0d1322; --card:#172036; --text:#eef3ff; --muted:#a9b7d4; --accent:#ffb627; --blast:#ff7a1a; --line:#56699a;
+          --font-display:"Bungee", "Arial Black", Impact, sans-serif; --font-mono:"DM Mono", ui-monospace, Consolas, monospace;
+          color-scheme:dark; }}
   * {{ box-sizing:border-box; }}
-  body {{ margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }}
-  main {{ max-width:1100px; margin:0 auto; padding:32px 16px 64px; }}
-  header {{ display:flex; flex-wrap:wrap; align-items:center; gap:24px; margin-bottom:20px; }}
-  header img {{ width:180px; height:auto; border-radius:16px; }}
-  header > div {{ flex:1 1 320px; }}
+  body {{ margin:0; background:var(--bg); color:var(--text); font:16px/1.5 "Rethink Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }}
+  .site-header {{ position:sticky; top:0; z-index:20; background:rgba(13,19,34,.92); backdrop-filter:blur(8px); border-bottom:3px solid #04070e; }}
+  .site-header .wrap {{ max-width:1160px; margin:0 auto; padding:0 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; min-height:68px; }}
+  .wordmark {{ display:inline-flex; align-items:center; gap:3px; font-family:var(--font-display); font-size:22px; line-height:1; text-decoration:none; color:var(--text); }}
+  .wordmark b {{ font-weight:400; background:var(--text); color:var(--bg); padding:5px 6px 3px; border-radius:3px; }}
+  .nav {{ display:flex; flex-wrap:wrap; align-items:center; gap:6px clamp(10px, 2.2vw, 26px); }}
+  .nav a {{ color:var(--text); text-decoration:none; font-weight:700; font-size:15px; }}
+  .nav a:hover {{ color:var(--blast); }}
+  .lang {{ font-family:var(--font-mono); font-size:13px; font-weight:500; letter-spacing:.06em; border:2px solid var(--line); border-radius:999px; padding:4px 10px; }}
+  .lang:hover {{ background:var(--text); color:var(--bg) !important; }}
+  @media (max-width:560px) {{ .site-header {{ position:static; }} .site-header .wrap {{ padding:10px 16px; }} .nav a {{ font-size:14px; }} }}
+  .kits {{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:26px; font-size:14px; color:var(--muted); }}
+  .kits a {{ color:var(--text); text-decoration:none; border:2px solid var(--line); border-radius:999px; padding:3px 12px; }}
+  .kits a:hover {{ border-color:var(--accent); }}
+  .kits a[aria-current] {{ background:var(--accent); border-color:var(--accent); color:#14161c; font-weight:700; }}
+  main {{ max-width:1100px; margin:0 auto; padding:28px 16px 64px; }}
+  .intro {{ display:flex; flex-wrap:wrap; align-items:center; gap:24px; margin-bottom:20px; }}
+  .intro img {{ width:180px; height:auto; border-radius:16px; }}
+  .intro > div {{ flex:1 1 320px; }}
   h1 {{ margin:0; font-size:30px; }}
   h2 {{ margin:36px 0 14px; font-size:21px; }}
   p {{ color:var(--muted); margin:6px 0 0; }}
@@ -347,15 +367,25 @@ def page(cfg, cards, full, web, poster, dur, vsize, zip_all, zip_img):
 </style>
 </head>
 <body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/" aria-label="UKGames home">UK<b>GAMES</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#games">Games</a><a href="/#bumperbrawl">Bumper Brawl</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/guide/">Guide</a>
+      <a class="lang" href="/tr/" hreflang="tr" lang="tr" title="Türkçe">TR</a>
+    </nav>
+  </div>
+</header>
 <main>
-  <header>
+  <nav class="kits" aria-label="Press kits">Press kits: {kits}</nav>
+  <div class="intro">
     <img src="{e(cfg['logo'])}" alt="{e(name)} logo">
     <div>
       <h1>{e(name)} Press Kit</h1>
       <p>{e(cfg['summary'])}</p>
       <p class="links">{links}</p>
     </div>
-  </header>
+  </div>
   <dl>{facts}</dl>
 
   <div class="buttons">
