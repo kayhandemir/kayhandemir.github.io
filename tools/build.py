@@ -50,7 +50,7 @@ PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColo
 
 GAMES = [
     {
-        "id": "zigzag-mix", "name": "ZigZag Mix", "css": "",
+        "id": "zigzag-mix", "name": "ZigZag Mix", "css": "", "press": "/zigzag-mix/press/",
         "url": "https://play.google.com/store/apps/details?id=com.UGame.ZigZagMix",
         "icon": "/img/zigzag-icon.jpg", "shots": [f"/img/zigzag-{i}.jpg" for i in range(1, 5)],
         "en": {
@@ -67,7 +67,7 @@ GAMES = [
         },
     },
     {
-        "id": "color-blocks", "name": "Color Blocks", "css": "console",
+        "id": "color-blocks", "name": "Color Blocks", "css": "console", "press": "/color-blocks/press/",
         "url": "https://play.google.com/store/apps/details?id=com.UKGames.ColorBlocks",
         "icon": "/img/colorblocks-icon.jpg", "shots": [f"/img/colorblocks-{i}.jpg" for i in range(1, 4)],
         "en": {
@@ -116,6 +116,7 @@ STRINGS = {
         ],
         "play_h": "Play Bumper Brawl",
         "play_here": "Play now",
+        "press_kit": "Press kit",
         "play_soon": "Free on Android and in your browser",
         "cover_alt": "Bumper Brawl cover art",
         "about_h": "About",
@@ -201,6 +202,7 @@ STRINGS = {
         ],
         "play_h": "Bumper Brawl'u oyna",
         "play_here": "Hemen oyna",
+        "press_kit": "Basın kiti",
         "play_soon": "Android'de ve tarayıcıda ücretsiz",
         "cover_alt": "Bumper Brawl kapak görseli",
         "about_h": "Hakkımda",
@@ -402,6 +404,11 @@ def play_button(s, url, name):
             f'<span><small>{e(s["play_small"])}</small>{e(s["play_big"])}</span></a>')
 
 
+def press_link(s, href):
+    # Press kit pages live outside the site folder (see tools/presskit/build_press_kits.py).
+    return f'<a class="press-link" href="{href}">{e(s["press_kit"])}</a>'
+
+
 def game_card(s, g):
     t = g[s["lang"]]
     tags = "".join(f'<span class="tag">{e(x)}</span>' for x in t["tags"])
@@ -417,7 +424,7 @@ def game_card(s, g):
     </div>
     <p>{e(t['text'])}</p>
     <ul class="stats">{stats}</ul>
-    <div>{play_button(s, g['url'], g['name'])}</div>
+    <div class="card-links">{play_button(s, g['url'], g['name'])}{press_link(s, g['press'])}</div>
   </div>
   <div class="shots" tabindex="0" aria-label="{e(g['name'])}">{shots}</div>
 </article>"""
@@ -536,6 +543,7 @@ def home_page(s):
         <a class="btn" href="{ITCH_URL}" rel="noopener" target="_blank">itch.io</a>
       </div>
       <p class="note">{e(s['play_soon'])}</p>
+      <p class="note">{press_link(s, "/bumperbrawl/press/")}</p>
     </aside>
   </div>
 </section>

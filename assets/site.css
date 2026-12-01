@@ -242,6 +242,9 @@ p { margin: 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .tag { font-family: var(--font-mono); font-size: 12px; font-weight: 500; border: 2px solid currentColor; border-radius: 999px; padding: 1px 9px; }
 .game-body { display: grid; gap: 18px; }
+.card-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.press-link { font-family: var(--font-mono); font-size: 13px; color: inherit; opacity: .85; text-underline-offset: 3px; }
+.press-link:hover { opacity: 1; }
 .game-body > p { color: var(--text-soft); max-width: 36em; }
 .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .stats li { border: 2px solid var(--line); border-radius: 10px; padding: 6px 12px; line-height: 1.2; background: var(--surface-2); }
