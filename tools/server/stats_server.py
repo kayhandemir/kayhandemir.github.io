@@ -11,10 +11,12 @@ POST /api/event   Bumper Brawl reports what happens in the game (GameStats.cs). 
                     p  platform (crazygames, itch, web, android, ios, desktop, server)
                     v  game version
                     a  where the player is: menu or match (heartbeat); the step's name (step)
-                    m  map, g  game mode, n  players in the match, or which finished match (step match_done),
-                       or for a first match step (fm_...) the tutorial step number or the 30-second slice of the match
+                    m  map, g  game mode, n  players in the match, or which match of the launch (step match_begin,
+                       match_done; these also carry the match's mode and map), or for a first match step (fm_...) the
+                       tutorial step number or the 30-second slice of the match
                     d  match length in seconds
-                    t  milliseconds the game took to load (session_start)
+                    t  milliseconds from the game's launch: to the end of loading (session_start), to the step (step;
+                       summed per step as step_ms / step_ms_count, so the funnel shows the average wait)
                     r  days since the device first played, 0 = a new player (session_start; -1 or missing = unknown)
                     f  1 on the device's first launch of the UTC day (session_start)
 GET  /api/funnel  per-day counts of the steps, new and returning players and loading time (last FUNNEL_DAYS days).
@@ -55,14 +57,17 @@ RECENT_SHOWN = 8
 MAX_MATCH_SECONDS = 3600
 MAX_PLAYERS = 16
 MAX_LOAD_MS = 600000
+MAX_STEP_MS = 4 * 3600 * 1000   # a step deep into a long launch (match_begin 10) still counts at its real time
 MAX_DAYS = 3650
 FUNNEL_DAYS = 14
 NET_INTERFACE = os.environ.get("NET_INTERFACE", "eth0")
 NET_SAMPLE_SECONDS = 60
 
 EVENTS = {"session_start", "heartbeat", "room_created", "match_start", "match_end", "step"}
-# A player's way into play, in order (GameStats.STEP_*). match_done comes with n = 1, 2, 3, 5 or 10.
-STEPS = ("menu", "connecting", "connected", "connect_failed", "map_loaded", "in_match", "match_done")
+# A player's way into play, in order (GameStats.STEP_*). match_begin and match_done come with n = 1, 2, 3, 5 or 10.
+STEPS = ("portrait", "portrait_ok", "loading_done", "menu", "local_start", "connecting", "connected", "connect_failed",
+         "map_loaded", "visuals_ready", "visuals_failed", "in_match", "first_input", "match_begin", "match_done")
+NUMBERED_STEPS = {"match_begin", "match_done"}
 MATCH_MILESTONES = {1, 2, 3, 5, 10}
 # A new player's first match, so the funnel shows where in it they leave (GameStats.ReportFirstMatch): fm_ and what
 # happened (a tutorial step's kind, skip, fight, play, smashed, menu, away), counted per n.
@@ -70,7 +75,7 @@ FIRST_MATCH_PATTERN = re.compile(r"^fm_[a-z]{2,12}$")
 MAX_FIRST_MATCH_N = 60
 # Days after the first launch that count as a return (return_d1 today / new_players yesterday = D1 retention).
 RETURN_DAYS = {1, 7, 30}
-FUNNEL_PREFIXES = ("step:", "sessions", "new_players", "returning", "return_d", "active_devices", "load_")
+FUNNEL_PREFIXES = ("step:", "step_ms", "sessions", "new_players", "returning", "return_d", "active_devices", "load_")
 PLATFORMS = {"crazygames", "itch", "web", "android", "ios", "desktop", "server"}
 SESSION_PATTERN = re.compile(r"^[0-9a-f]{16,32}$")
 LABEL_PATTERN = re.compile(r"[^A-Za-z0-9 ._'-]")
@@ -234,10 +239,21 @@ def record(event):
                     add(f"return_d{event['r']}")
                     add(f"return_d{event['r']}:" + event["p"])
     if name == "step":
-        has_number = event["a"] == "match_done" or FIRST_MATCH_PATTERN.match(event["a"])
-        key = "step:" + event["a"] + (f":{event['n']}" if has_number else "")
+        has_number = event["a"] in NUMBERED_STEPS or FIRST_MATCH_PATTERN.match(event["a"])
+        number_part = f":{event['n']}" if has_number else ""
+        key = "step:" + event["a"] + number_part
         add(key)
         add(key + ":" + event["p"])
+        # How long into the launch the step came (average = step_ms / step_ms_count); first match steps leave it out.
+        if event["t"] > 0 and event["a"] in STEPS:
+            add("step_ms:" + event["a"] + number_part, event["t"])
+            add("step_ms_count:" + event["a"] + number_part)
+        # Which mode and map a launch's matches were: match_begin:2 against match_done:2 per mode is who left match 2.
+        if event["a"] in NUMBERED_STEPS:
+            if event["g"]:
+                add(key + ":mode:" + event["g"])
+            if event["m"]:
+                add(key + ":map:" + event["m"])
     if name in ("session_start", "heartbeat") and event["p"] != "server":
         _online[event["s"]] = (now, "match" if event["a"] == "match" else "menu", event["p"])
         raise_to("peak_online", online_counts(now)[0])
@@ -271,7 +287,7 @@ def parse_event(data):
         "g": label(data.get("g"), 20).upper(),
         "n": number(data.get("n"), 0, MAX_PLAYERS),
         "d": number(data.get("d"), 0, MAX_MATCH_SECONDS),
-        "t": number(data.get("t"), 0, MAX_LOAD_MS),
+        "t": number(data.get("t"), 0, MAX_STEP_MS if data.get("e") == "step" else MAX_LOAD_MS),
         # Older builds don't send it: unknown, not a new player.
         "r": number(data.get("r"), -1, MAX_DAYS) if "r" in data else -1,
         "f": 1 if data.get("f") == 1 else 0,
@@ -281,7 +297,7 @@ def parse_event(data):
     if event["e"] == "step" and FIRST_MATCH_PATTERN.match(event["a"]):
         event["n"] = number(data.get("n"), 0, MAX_FIRST_MATCH_N)
     elif event["e"] == "step" and (event["a"] not in STEPS
-                                   or (event["a"] == "match_done" and event["n"] not in MATCH_MILESTONES)):
+                                   or (event["a"] in NUMBERED_STEPS and event["n"] not in MATCH_MILESTONES)):
         return None
     if event["p"] not in PLATFORMS:
         event["p"] = "web"
@@ -304,8 +320,10 @@ def forward_to_ga(event):
         params["duration_sec"] = event["d"]
     if event["e"] == "step":
         params["step"] = event["a"]
-        if event["a"] == "match_done":
+        if event["a"] in NUMBERED_STEPS:
             params["match_number"] = event["n"]
+        if event["t"] > 0:
+            params["since_launch_ms"] = event["t"]
         elif FIRST_MATCH_PATTERN.match(event["a"]):
             params["step_number"] = event["n"]
     if event["e"] == "session_start":
