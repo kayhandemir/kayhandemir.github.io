@@ -1,5 +1,5 @@
 {
-  "android": { "latest": 46, "minimum": 43, "url": "market://details?id=com.ukgames.bumperbrawl" },
+  "android": { "latest": 48, "minimum": 48, "url": "market://details?id=com.ukgames.bumperbrawl" },
   "web": { "latest": 47, "minimum": 47, "url": "" },
   "windows": { "latest": 48, "minimum": 48, "url": "https://kayhandemir.itch.io/bumper-brawl" }
 }
