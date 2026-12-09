@@ -108,9 +108,9 @@ STRINGS = {
                        "against bots within seconds: grab weapons from mystery boxes, ram the others off the road and "
                        "smash more cars than anyone before the clock runs out. Formerly known as SmashJeeps.",
         "smash_features": [
-            ("R", "Nine weapons in the mystery boxes", "Rockets, homing rockets, TNT, mines, spikes, spinning blades, oil slicks, shields, and fake boxes that blow up on whoever grabs them. Fire up NOS to catch anyone, and save God Mode for the right moment: while it lasts, every car you touch is smashed."),
+            ("R", "Thirteen weapons in the mystery boxes", "Rockets, homing rockets, TNT, mines, spikes, spinning blades, oil slicks, shields, a beam gun, a machine gun, a flamethrower, a flame shield, and fake boxes that blow up on whoever grabs them. Fire up NOS to catch anyone, and save God Mode for the right moment: while it lasts, every car you touch is smashed."),
             ("⚑", "Four modes", "Smash the most cars, grab the most gold in Gold Rush, be the last car standing in Last Car Standing, or pass on the ticking bomb in Bomb Tag when you create your own game."),
-            ("◎", "Six maps that open as you level up", "Start in Pine Forest and Race Stadium, then open Graveyard by night, Downtown, Desert Canyon and City Plaza. Rain, wind and thunderstorms roll in at random, and a wet road loses its grip."),
+            ("◎", "Eight maps that open as you level up", "Start in Pine Forest and Race Stadium, then open Graveyard by night, Downtown, Desert Canyon, City Plaza, Grand Prix and Moon Base. Rain, wind and thunderstorms roll in at random, and a wet road loses its grip."),
             ("⇄", "Quick Play or play with friends", "Quick Play starts at once on your device, with a short tutorial in your very first match. Create Game opens a room on our servers in Europe; friends join from the lobby list and bots fill the empty places."),
             ("✓", "Levels, quests and the garage", "Level up, open reward chests, finish daily quests for gold and XP and buy skills mid-match in the market. In the garage, unlock new cars, paint them, add stickers and upgrade them. Your profile follows you."),
         ],
@@ -195,9 +195,9 @@ STRINGS = {
                        "içinde botlara karşı maçtasın: gizemli kutulardan silah topla, rakiplerini yoldan çıkar ve süre "
                        "bitmeden herkesten çok araba parçala. Eski adıyla SmashJeeps.",
         "smash_features": [
-            ("R", "Gizemli kutularda dokuz silah", "Roket, güdümlü roket, TNT, mayın, diken, dönen bıçaklar, yağ, kalkan ve onu alanın yüzünde patlayan sahte kutu. NOS'a bas, kaçanı yakala; God Mode'u doğru ana sakla: sürdüğü sürece dokunduğun her araba parçalanır."),
+            ("R", "Gizemli kutularda on üç silah", "Roket, güdümlü roket, TNT, mayın, diken, dönen bıçaklar, yağ, kalkan, ışın silahı, makineli tüfek, alev silahı, alev kalkanı ve onu alanın yüzünde patlayan sahte kutu. NOS'a bas, kaçanı yakala; God Mode'u doğru ana sakla: sürdüğü sürece dokunduğun her araba parçalanır."),
             ("⚑", "Dört mod", "Smash'te en çok arabayı parçala, Gold Rush'ta en çok altını topla, Last Car Standing'de ayakta kalan son araba ol ya da kendi oyununu kurduğunda Bomb Tag'de tik tak eden bombayı başkasına geçir."),
-            ("◎", "Seviye atladıkça açılan altı harita", "Pine Forest ve Race Stadium ile başla, sonra gece Graveyard'ı, Downtown'ı, Desert Canyon'ı ve City Plaza'yı aç. Yağmur, rüzgâr ve fırtına rastgele gelir; ıslak yol tutuşunu kaybeder."),
+            ("◎", "Seviye atladıkça açılan sekiz harita", "Pine Forest ve Race Stadium ile başla, sonra gece Graveyard'ı, Downtown'ı, Desert Canyon'ı, City Plaza'yı, Grand Prix'i ve Moon Base'i aç. Yağmur, rüzgâr ve fırtına rastgele gelir; ıslak yol tutuşunu kaybeder."),
             ("⇄", "Quick Play ya da arkadaşlarınla", "Quick Play cihazında hemen başlar, ilk maçında kısa bir öğreticiyle. Create Game Avrupa'daki sunucularımızda bir oda açar; arkadaşların lobi listesinden katılır, boş yerleri botlar doldurur."),
             ("✓", "Seviyeler, görevler ve garaj", "Seviye atla, ödül sandıkları aç, altın ve XP için günlük görevleri bitir, maç içinde marketten skill al. Garajda yeni arabalar aç, boya, çıkartma ekle ve geliştir. Profilin seninle gelir."),
         ],
