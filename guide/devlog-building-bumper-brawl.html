@@ -46,7 +46,7 @@
       <p class="crumbs"><a href="/guide/">Bumper Brawl Guide</a></p>
       <h1>Devlog: Building Bumper Brawl</h1>
 <p class="byline">By Uğur Kayhandemir · November 2026</p>
-<p>Bumper Brawl started life as a small project called SmashJeeps: a few jeeps on a flat plane, ramming each other. Today it is an online car combat game with four modes, six maps, nine weapons and players on phones and in browsers around the world. I built it alone, with Unity and C#. This post is about the parts that turned out to be harder than they looked, and what I learned from them.</p>
+<p>Bumper Brawl started life as a small project called SmashJeeps: a few jeeps on a flat plane, ramming each other. Today it is an online car combat game with four modes, eight maps, thirteen weapons and players on phones and in browsers around the world. I built it alone, with Unity and C#. This post is about the parts that turned out to be harder than they looked, and what I learned from them.</p>
 
 <h2>One game, two very different homes</h2>
 <p>From the start I wanted the game to run both as an Android app and in a web browser, with no download. That sounds like one target; in practice it is two. A phone has a real GPU driver and a real network stack. A browser tab has WebGL, a single thread for most of the work, and no raw network sockets at all.</p>

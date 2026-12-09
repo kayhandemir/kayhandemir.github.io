@@ -37,6 +37,7 @@ GAMES = {
             ("Genre", "Car combat, arena, online multiplayer"),
             ("Platforms", "Android (Google Play), web browser"),
             ("Price", "Free to play"),
+            ("Content", "4 modes, 8 maps, 13 weapons"),
         ],
         "links": [
             ("Play in the browser", SITE + "/bumperbrawl/play/"),
@@ -59,7 +60,7 @@ GAMES = {
             ]),
             ("Screenshots", [
                 (("img/screenshots/01_smash.png", BB_STORE / "Play/01_smash.png"), "Smash your rivals"),
-                (("img/screenshots/02_weapons.png", BB_STORE / "Play/02_weapons.png"), "Nine weapons"),
+                (("img/screenshots/02_weapons.png", BB_STORE / "Play/02_weapons.png"), "Mystery box weapons"),
                 (("img/screenshots/03_ram.png", BB_STORE / "Play/03_ram.png"), "Ramming in Downtown"),
                 (("img/screenshots/04_blades.png", BB_STORE / "Play/04_blades.png"), "Spinning blades"),
                 (("img/screenshots/05_shield.png", BB_STORE / "Play/05_shield.png"), "Shield and spikes"),

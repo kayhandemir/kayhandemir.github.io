@@ -165,8 +165,8 @@ STRINGS = {
         "legal_alt": ("Türkçe", "tr"),
         "guide": {"nav": "Guide", "name": "Bumper Brawl Guide", "home": "Guide",
                   "title": "Bumper Brawl Guide: how to play, weapons, modes and maps",
-                  "description": "Everything about Bumper Brawl, the free online car combat game: controls, the nine "
-                                 "weapons, the four modes, the six maps, progress and the garage, tips and FAQ.",
+                  "description": "Everything about Bumper Brawl, the free online car combat game: controls, the thirteen "
+                                 "weapons, the four modes, the eight maps, progress and the garage, tips and FAQ.",
                   "intro": "Bumper Brawl is a free car combat game for the browser and Android. These pages explain "
                            "how it works, from your first match to the last map, written by the developer.",
                   "read": "Read", "prev": "Previous", "next": "Next", "all": "All guide pages",
@@ -254,7 +254,7 @@ STRINGS = {
         "guide": {"nav": "Rehber", "name": "Bumper Brawl Rehberi", "home": "Rehber",
                   "title": "Bumper Brawl Rehberi: nasıl oynanır, silahlar, modlar ve haritalar",
                   "description": "Ücretsiz çevrimiçi araba dövüşü oyunu Bumper Brawl hakkında her şey: kontroller, "
-                                 "dokuz silah, dört mod, altı harita, ilerleme ve garaj, ipuçları ve sık sorulan sorular.",
+                                 "on üç silah, dört mod, sekiz harita, ilerleme ve garaj, ipuçları ve sık sorulan sorular.",
                   "intro": "Bumper Brawl tarayıcıda ve Android'de ücretsiz bir araba dövüşü oyunu. Bu sayfalar, ilk "
                            "maçından son haritaya kadar oyunun nasıl işlediğini anlatıyor; geliştiricisi tarafından yazıldı.",
                   "read": "Oku", "prev": "Önceki", "next": "Sonraki", "all": "Tüm rehber sayfaları",
@@ -285,12 +285,12 @@ LEGAL = {
 GUIDE = [
     ("how-to-play", {"en": ("How to Play", "Controls, mystery boxes, the shield, NOS, God Mode, health packs and the market: everything for your first matches."),
                      "tr": ("Nasıl Oynanır", "Kontroller, ? kutuları, kalkan, NOS, God Mode, can paketleri ve market: ilk maçların için her şey.")}),
-    ("weapons", {"en": ("Weapons Guide", "All nine weapons from the ? boxes, what each one does and when to use it."),
-                 "tr": ("Silahlar Rehberi", "? kutularındaki dokuz silah, her birinin ne yaptığı ve ne zaman kullanılacağı.")}),
+    ("weapons", {"en": ("Weapons Guide", "All thirteen weapons from the ? boxes, what each one does and when to use it."),
+                 "tr": ("Silahlar Rehberi", "? kutularındaki on üç silah, her birinin ne yaptığı ve ne zaman kullanılacağı.")}),
     ("modes", {"en": ("Game Modes", "Smash, Gold Rush, Last Car Standing and Bomb Tag: the rules and how to win each one, plus league points."),
                "tr": ("Oyun Modları", "Yok Et, Altın Avı, Son Kalan Araba ve Bomba Pası: kurallar, her birini kazanma yolları ve lig puanı.")}),
-    ("maps", {"en": ("Maps", "The six arenas, the level each one opens at, how to play them and how the weather changes a match."),
-              "tr": ("Haritalar", "Altı arena, her birinin açıldığı seviye, nasıl oynanacakları ve hava durumunun maça etkisi.")}),
+    ("maps", {"en": ("Maps", "The eight arenas, the level each one opens at, how to play them and how the weather changes a match."),
+              "tr": ("Haritalar", "Sekiz arena, her birinin açıldığı seviye, nasıl oynanacakları ve hava durumunun maça etkisi.")}),
     ("progress", {"en": ("Progress and the Garage", "Gold and diamonds, levels, quests and chests, the nine cars, upgrades and looks."),
                   "tr": ("İlerleme ve Garaj", "Altın ve elmas, seviyeler, görevler ve sandıklar, dokuz araba, geliştirmeler ve görünüm.")}),
     ("tips", {"en": ("Tips for New Players", "Ten habits that move you up the scoreboard, from always carrying a weapon to reading the mode."),
