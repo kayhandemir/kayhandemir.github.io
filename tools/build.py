@@ -344,7 +344,6 @@ def head(s, title, description, path, alternates=None, noindex=False):
 <link rel="stylesheet" href="{asset_url('/assets/fonts/fonts.css')}">
 <link rel="stylesheet" href="{asset_url('/assets/site.css')}">
 <script>window.ukgAnalytics=function(){{if(window.gtag)return;var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id={GA_ID}";document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments);}};gtag("js",new Date());gtag("config","{GA_ID}");}};try{{if(localStorage.getItem("ukg-consent")==="granted")ukgAnalytics();}}catch(e){{}}</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>
 """
 
 
