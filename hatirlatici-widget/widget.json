@@ -1,0 +1,5 @@
+{"harness": "2.0", "platform": "android", "name": "Hatırlatıcılar", "prompt": "bana hatırlatıcı widget yap. android telefon için olsun.",
+ "look": {"level": 3, "style": "Next up tag", "move": "tag", "idea": "Sıradaki hatırlatıcı ve saati, sonra kalanlar", "hero": "The next reminder's title with its time and a ticking countdown", "archetype": "color-coded list", "palette": "pink", "type": "Bold title, Medium rows, time tags"},
+ "hosts": [], "connector": null,
+ "input": {"action": "add", "hint": "Örn. 18:30 Annemi ara", "sample": "yarın 9:30 Doktor randevusu"},
+ "updates": [{"kind": "clock", "origin": "inferred", "every": "second"}, {"kind": "clock", "origin": "inferred", "every": 1440}]}
