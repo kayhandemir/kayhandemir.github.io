@@ -12,7 +12,12 @@ if [ ! -f "$KEY" ]; then KEY="$HOME/.ssh/id_ed25519"; fi
 SITE_DIR="/var/www/ukgames.games"
 
 python tools/build.py
-tar --exclude=.git --exclude=tools --exclude=README.md --exclude=CNAME --exclude=.nojekyll -czf - . |
+# macOS tar packs its extended attributes (com.apple.provenance and the like), which the server's tar warns about
+# for every file; leave them out there. Other tars (Git Bash on Windows) have none to pack.
+TAR_FLAGS=()
+if tar --version 2>/dev/null | grep -q bsdtar; then TAR_FLAGS=(--no-xattrs --no-mac-metadata); fi
+export COPYFILE_DISABLE=1
+tar ${TAR_FLAGS[@]+"${TAR_FLAGS[@]}"} --exclude=.git --exclude=tools --exclude=README.md --exclude=CNAME --exclude=.nojekyll -czf - . |
   ssh -i "$KEY" "$SERVER" "set -e
     rm -rf $SITE_DIR/incoming && mkdir -p $SITE_DIR/incoming
     tar -xzf - -C $SITE_DIR/incoming
