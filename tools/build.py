@@ -4,6 +4,7 @@ Run from the repository root:  python tools/build.py
 Edit the texts in STRINGS / GAMES below, then rebuild and commit the generated HTML.
 Legal texts (privacy policy, terms) live in tools/content/*.html.
 """
+import re
 import hashlib
 import html
 import json
@@ -686,6 +687,20 @@ def home_page(s):
     return out + footer(s)
 
 
+def label_cells(body):
+    """Gives every <td> the text of its column's <th> as data-label, so phones can show a table as cards."""
+    def one(m):
+        table = m.group(0)
+        heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", table, re.S)]
+        if not heads:
+            return table
+        def row(r):
+            i = iter(heads)
+            return re.sub(r"<td>", lambda _: f'<td data-label="{e(next(i, ""))}">', r.group(0))
+        return re.sub(r"<tr>(?:(?!</tr>).)*<td>.*?</tr>", row, table, flags=re.S)
+    return re.sub(r"<table>.*?</table>", one, body, flags=re.S)
+
+
 def legal_page(slug):
     lang, title, file, alt_slug = LEGAL[slug]
     s = STRINGS[lang]
@@ -694,6 +709,7 @@ def legal_page(slug):
     if lang == "tr":
         body = body.replace('href="/#contact"', 'href="/tr/#contact"')
     body = body.replace("<table>", '<div class="table-scroll"><table>').replace("</table>", "</table></div>")
+    body = label_cells(body)
     alt_name, alt_lang = s["legal_alt"]
     path = f"/page/{slug}"
     if "data-deletion" in slug:
@@ -763,6 +779,7 @@ def guide_page(lang, slug):
     title, description = dict(GUIDE)[slug][lang]
     body = (CONTENT / "guide" / lang / f"{slug}.html").read_text(encoding="utf-8")
     body = body.replace("<table>", '<div class="table-scroll"><table>').replace("</table>", "</table></div>")
+    body = label_cells(body)
     body = body.replace('<div class="table-scroll"><div class="table-scroll">', '<div class="table-scroll">').replace("</table></div></div>", "</table></div>")
     path = guide_path(lang, slug)
     nav = []

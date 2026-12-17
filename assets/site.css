@@ -173,9 +173,20 @@ p { margin: 0; }
 }
 :root[data-theme="dark"] .theme-toggle .moon { display: none; }
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
+/* Phones: logo, theme and language on the first row; the page links on a second row under them
+   (display: contents lets the links and buttons of .nav be placed one by one in the header row). */
 @media (max-width: 720px) {
-  .nav .nav-section { display: none; }
+  .site-header .wrap { flex-wrap: wrap; justify-content: flex-start; gap: 0; padding-block: 8px 6px; min-height: 0; }
+  .site-header .nav { display: contents; }
+  .site-header .wordmark { order: 0; margin-right: auto; }
+  .site-header .theme-toggle, .site-header .lang { order: 1; }
+  .site-header .theme-toggle { margin-right: 8px; }
+  .site-header .wrap::after { content: ""; order: 2; flex-basis: 100%; height: 8px; }
+  .nav .nav-section { order: 3; font-size: 13.5px; padding: 2px 0; margin-right: 12px; white-space: nowrap; }
+  .nav .nav-section:nth-last-child(3) { margin-right: 0; }  /* the last link, before the theme and language buttons */
+  html { scroll-padding-top: 108px; }
 }
+@media (max-width: 400px) { .nav .nav-section { font-size: 13px; margin-right: 10px; } }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -497,6 +508,8 @@ p { margin: 0; }
 .site-footer .wordmark { color: var(--white); }
 .site-footer .wordmark b { background: var(--white); color: var(--ink); }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+/* Narrower screens: logo, links and the copyright line each get a row of their own. */
+@media (max-width: 960px) { .site-footer .wrap { flex-direction: column; align-items: flex-start; } }
 .site-footer a { text-decoration: none; }
 .site-footer a:hover { color: var(--sun); }
 
@@ -521,6 +534,19 @@ p { margin: 0; }
 .legal table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 420px; }
 .legal th, .legal td { text-align: left; padding: 9px 12px; border: 2px solid var(--line); vertical-align: top; }
 .legal th { background: var(--band); color: var(--text); }
+/* Phones: each table row becomes a small card, every cell with its column name above it. */
+@media (max-width: 560px) {
+  .legal table { min-width: 0; }
+  .legal table, .legal tbody, .legal tr, .legal td { display: block; }
+  .legal thead, .legal tr:has(> th) { display: none; }
+  .legal tr { border: 2px solid var(--line); border-radius: 12px; margin: 10px 0; padding: 4px 0; }
+  .legal td { border: 0; padding: 5px 14px; }
+  .legal td:first-child { color: var(--text); font-weight: 700; }
+  .legal td[data-label]::before {
+    content: attr(data-label); display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 400;
+    letter-spacing: 0.04em; color: var(--text-soft);
+  }
+}
 
 /* ---------- Bumper Brawl guide ---------- */
 .legal.guide > p.crumbs { font-size: 14px; margin-bottom: 6px; }
