@@ -253,7 +253,7 @@ STRINGS = {
                           "Günlük görevler, ödül sandıkları, araba, boya ve çıkartmalarla dolu bir garaj",
                           "Create Game, Avrupa'daki kendi sunucularımızda oda açar", "Artık Google Play'de, Android'de"]},
         "trailer": {"label": "Fragman", "play": "{name} fragmanını oynat", "hover": "Üzerine gel, oynasın", "tap": "Dokun, oynasın"},
-        "share": {"label": "Arkadaşına öner", "share": "Paylaş", "copy": "Bağlantıyı kopyala", "copied": "Bağlantı kopyalandı",
+        "share": {"label": "Arkadaşına öner", "share": "Paylaş", "copy": "Linki kopyala", "copied": "Link kopyalandı",
                   "email": "E-posta", "subject": "{name} oyununu dene", "text": "{name} oyununu dene, UKGames'in ücretsiz oyunu"},
         "reviews": {"h": "Oyuncu yorumları", "open": "Yorumları oku, puan ver", "none": "Henüz yorum yok. İlk yorumu sen yaz!",
                     "count": "{n} yorum", "count_one": "1 yorum", "out_of": "5 üzerinden {avg}",

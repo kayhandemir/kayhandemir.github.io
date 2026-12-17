@@ -227,8 +227,9 @@ p { margin: 0; }
 .hero h1 .hl { color: var(--blast); -webkit-text-stroke: 2px var(--stroke); paint-order: stroke fill; }
 .hero .lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--text-soft); max-width: 34em; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
-.hero-facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; font-family: var(--font-mono); font-size: 14px; color: var(--text-soft); }
-.hero-facts strong { color: var(--text); font-weight: 500; }
+/* Three facts in three columns, the number on top: they no longer wrap one fact onto a second line. */
+.hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, max-content)); gap: 8px 24px; margin-top: 30px; font-family: var(--font-mono); font-size: 14px; color: var(--text-soft); }
+.hero-facts strong { display: block; font-size: 20px; line-height: 1.2; color: var(--text); font-weight: 500; }
 
 .poster { position: relative; margin: 0; }
 .poster img {
@@ -369,8 +370,18 @@ p { margin: 0; }
 .trailer-start:focus-visible { outline: 3px solid var(--blast); outline-offset: -6px; }
 
 /* ---------- Tell a friend ---------- */
-.share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.share-label { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; margin-right: 4px; }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; }
+/* The label has a line of its own, so the buttons stay together on the line under it. */
+.share-label { flex-basis: 100%; margin: 0 0 2px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+/* Narrow screens: four buttons in two even columns instead of three and one. */
+@media (max-width: 480px) {
+  .share { display: grid; grid-template-columns: repeat(2, max-content); justify-content: start; }
+  .share-label { grid-column: 1 / -1; }
+}
+@media (max-width: 1100px) {  /* the play card is narrow here too */
+  .play-card .share { display: grid; grid-template-columns: repeat(2, max-content); }
+  .play-card .share-label { grid-column: 1 / -1; }
+}
 .share-btn {
   display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 700; color: inherit;
   text-decoration: none; border: 2px solid currentColor; border-radius: 999px; padding: 5px 11px; cursor: pointer;
@@ -381,7 +392,6 @@ p { margin: 0; }
 .share-btn[hidden] { display: none; }
 .share.is-native .share-btn:not(.share-native):not(.share-copy) { display: none; }
 .play-card .share { justify-content: center; margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--dash); }
-.play-card .share-label { flex-basis: 100%; margin: 0; }
 
 /* ---------- Reviews and ratings (filled in by site.js from /api/reviews) ---------- */
 .reviews { grid-column: 1 / -1; border-top: 2px dashed color-mix(in srgb, currentColor 35%, transparent); padding-top: 14px; }
@@ -442,17 +452,20 @@ p { margin: 0; }
 
 /* ---------- Phones: keep rows together instead of letting single items drop to a line of their own ---------- */
 @media (max-width: 720px) {
-  /* "Tell a friend" gets its own line; the buttons sit side by side under it. */
-  .share-label { flex-basis: 100%; margin: 0 0 2px; }
   /* The stat boxes share one row in equal columns. */
   .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .stats li { padding: 6px 8px; min-width: 0; }
   .stats b { font-size: 16px; }
   .stats span { display: block; font-size: 11px; line-height: 1.25; }
-  /* Bumper Brawl play card: Play now across the top, Google Play and itch.io side by side under it. */
-  .play-links { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 12px 10px; }
-  .play-links .btn-blast { grid-column: 1 / -1; order: -1; justify-content: center; font-size: 18px; padding-block: 14px; }
+  .play-links .btn-blast { font-size: 18px; padding-block: 14px; }
 }
+/* Bumper Brawl play card, when the three buttons don't fit one row: Play now across the top, Google Play and
+   itch.io side by side under it; on the smallest phones each button gets a row. */
+@media (max-width: 1100px) {
+  .play-links { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 12px 10px; }
+  .play-links .btn-blast { grid-column: 1 / -1; order: -1; justify-content: center; }
+}
+@media (max-width: 360px) { .play-links { grid-template-columns: 1fr; } .play-links .btn { justify-content: center; } }
 
 /* ---------- About ---------- */
 .about .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
@@ -483,7 +496,7 @@ p { margin: 0; }
 .mail a { font-family: var(--font-mono); font-weight: 500; font-size: clamp(15px, 1.9vw, 22px); text-decoration: none; overflow-wrap: anywhere; flex: 1 1 270px; }
 .mail a:hover { color: var(--blast); }
 .mail button { font: inherit; font-weight: 800; font-size: 14px; }
-.socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.socials { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px; margin-top: 16px; }  /* 2 + 2, not 3 + 1 */
 .contact .wrap { align-items: start; }
 .contact-form { display: grid; gap: 12px; background: var(--surface); color: var(--text); border: var(--border); border-radius: var(--radius); padding: clamp(16px, 3vw, 24px); }
 .contact-form label { display: grid; gap: 6px; font-weight: 700; font-size: 15px; }
