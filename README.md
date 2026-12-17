@@ -49,3 +49,49 @@ live ticker under the header (`site.js`), which stays hidden while `/api/stats` 
 Google Analytics forwarding is optional: fill in `GA_MEASUREMENT_ID` and `GA_API_SECRET` in `/etc/ukgames-stats.env`
 (GA4 > Admin > Data streams > Measurement Protocol API secrets) and restart the service; events arrive as `bb_*`.
 To update the handler: copy the file to `/opt/ukgames-stats/` and `systemctl restart ukgames-stats`.
+
+## Reviews and ratings
+
+`tools/server/reviews_server.py` runs on the VPS as `ukgames-reviews.service` (127.0.0.1:8083, behind nginx at
+`/api/reviews`). Every game card and the Bumper Brawl section show the average, the newest reviews and a form
+(`site.js`); the blocks stay hidden while `/api/reviews` doesn't answer. Reviews are in
+`/var/lib/ukgames-reviews/reviews.db` (SQLite). One review per visitor and game: a keyed hash of the IP and the game
+recognises the visitor, and sending again replaces the old review. Reviews with links are turned away.
+They show at once; `REVIEWS_MODERATION=hold` in `/etc/ukgames-reviews.env` keeps new ones hidden until shown.
+
+Install (once), as root on the VPS:
+
+```
+mkdir -p /opt/ukgames-reviews /var/lib/ukgames-reviews
+cp reviews_server.py /opt/ukgames-reviews/ && chown -R www-data:www-data /var/lib/ukgames-reviews
+touch /etc/ukgames-reviews.env
+cat > /etc/systemd/system/ukgames-reviews.service <<'UNIT'
+[Unit]
+Description=ukgames.games reviews
+After=network.target
+[Service]
+User=www-data
+EnvironmentFile=/etc/ukgames-reviews.env
+ExecStart=/usr/bin/python3 /opt/ukgames-reviews/reviews_server.py
+Restart=always
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload && systemctl enable --now ukgames-reviews
+```
+
+and in the site's nginx server block, next to `/api/contact`:
+
+```
+location = /api/reviews { proxy_pass http://127.0.0.1:8083; proxy_set_header X-Real-IP $remote_addr; client_max_body_size 16k; }
+```
+
+Then `nginx -t && systemctl reload nginx`. Manage reviews with
+`sudo -u www-data python3 /opt/ukgames-reviews/reviews_server.py list|hide ID|show ID|delete ID`.
+To update the handler: copy the file to `/opt/ukgames-reviews/` and `systemctl restart ukgames-reviews`.
+
+## Trailers
+
+Each game shows its YouTube trailer (ids in `tools/build.py`: `trailer` in `GAMES`, `BB_TRAILER`). Only the thumbnail
+loads with the page; `site.js` puts in the youtube-nocookie player muted while the mouse rests on it and with sound
+after a click or tap.

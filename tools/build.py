@@ -18,6 +18,8 @@ OLD_HOSTS_PATTERN = r"\.github\.io$"
 PLAY_URL = "/bumperbrawl/play/"
 ITCH_URL = "https://kayhandemir.itch.io/bumper-brawl"
 BB_PLAY_URL = "https://play.google.com/store/apps/details?id=com.ukgames.bumperbrawl"
+# YouTube ids of the trailers (channel @playukgames); the games' ids are in GAMES.
+BB_TRAILER = "0aRNEckwSUw"
 EMAIL = "studioukgames@gmail.com"
 GA_ID = "G-E5WFC0MHFP"
 # AdSense publisher id: its script on every page lets AdSense check the site (and serves ads only where we place
@@ -50,7 +52,7 @@ PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColo
 
 GAMES = [
     {
-        "id": "zigzag-mix", "name": "ZigZag Mix", "css": "", "press": "/zigzag-mix/press/",
+        "id": "zigzag-mix", "name": "ZigZag Mix", "css": "", "press": "/zigzag-mix/press/", "trailer": "H3s66MvDsDA",
         "url": "https://play.google.com/store/apps/details?id=com.UGame.ZigZagMix",
         "icon": "/img/zigzag-icon.jpg", "shots": [f"/img/zigzag-{i}.jpg" for i in range(1, 5)],
         "en": {
@@ -67,7 +69,7 @@ GAMES = [
         },
     },
     {
-        "id": "color-blocks", "name": "Color Blocks", "css": "console", "press": "/color-blocks/press/",
+        "id": "color-blocks", "name": "Color Blocks", "css": "console", "press": "/color-blocks/press/", "trailer": "xYxiiKeGeCI",
         "url": "https://play.google.com/store/apps/details?id=com.UKGames.ColorBlocks",
         "icon": "/img/colorblocks-icon.jpg", "shots": [f"/img/colorblocks-{i}.jpg" for i in range(1, 4)],
         "en": {
@@ -148,6 +150,20 @@ STRINGS = {
                           "God Mode: while it lasts, every car you touch is smashed",
                           "Daily quests, reward chests and a garage full of cars, paints and stickers",
                           "Create Game opens a room on our own servers in Europe", "Now on Google Play for Android"]},
+        "trailer": {"label": "Trailer", "play": "Play the {name} trailer", "hover": "Hover to play", "tap": "Tap to play"},
+        "share": {"label": "Tell a friend", "share": "Share", "copy": "Copy link", "copied": "Link copied",
+                  "email": "Email", "subject": "Try {name}", "text": "Try {name}, a free game by UKGames"},
+        "reviews": {"h": "Player reviews", "open": "Read reviews and rate", "none": "No reviews yet. Be the first!",
+                    "count": "{n} reviews", "count_one": "1 review", "out_of": "{avg} out of 5",
+                    "rating": "Your rating", "star": "{n} stars", "star_one": "1 star",
+                    "name": "Your name", "text": "Your review (optional)", "send": "Send review",
+                    "sending": "Sending...", "new": "Thanks! Your review is up.", "updated": "Your review was updated.",
+                    "held": "Thanks! Your review will show after a quick check.",
+                    "invalid": "Pick 1 to 5 stars and write your name.", "links": "Please leave links out of the review.",
+                    "limited": "Too many reviews from here. Please try again in an hour.",
+                    "error": "The review couldn't be sent. Please try again later.",
+                    "note": "Your name, stars and review are shown here for everyone. One review per game; sending again replaces it.",
+                    "privacy": "Privacy Policy"},
         "copy": "Copy", "copied": "Copied", "theme": "Switch between light and dark theme",
         "form": {"name": "Your name", "email": "Your email", "message": "Your message", "send": "Send message",
                  "sending": "Sending...", "sent": "Thanks! Your message is on its way. I'll reply by email.",
@@ -235,6 +251,20 @@ STRINGS = {
                           "God Mode: sürdüğü sürece dokunduğun her araba parçalanır",
                           "Günlük görevler, ödül sandıkları, araba, boya ve çıkartmalarla dolu bir garaj",
                           "Create Game, Avrupa'daki kendi sunucularımızda oda açar", "Artık Google Play'de, Android'de"]},
+        "trailer": {"label": "Fragman", "play": "{name} fragmanını oynat", "hover": "Üzerine gel, oynasın", "tap": "Dokun, oynasın"},
+        "share": {"label": "Arkadaşına öner", "share": "Paylaş", "copy": "Bağlantıyı kopyala", "copied": "Bağlantı kopyalandı",
+                  "email": "E-posta", "subject": "{name} oyununu dene", "text": "{name} oyununu dene, UKGames'in ücretsiz oyunu"},
+        "reviews": {"h": "Oyuncu yorumları", "open": "Yorumları oku, puan ver", "none": "Henüz yorum yok. İlk yorumu sen yaz!",
+                    "count": "{n} yorum", "count_one": "1 yorum", "out_of": "5 üzerinden {avg}",
+                    "rating": "Puanın", "star": "{n} yıldız", "star_one": "1 yıldız",
+                    "name": "Adın", "text": "Yorumun (isteğe bağlı)", "send": "Yorumu gönder",
+                    "sending": "Gönderiliyor...", "new": "Teşekkürler! Yorumun yayında.", "updated": "Yorumun güncellendi.",
+                    "held": "Teşekkürler! Yorumun kısa bir kontrolden sonra görünecek.",
+                    "invalid": "1 ile 5 arasında yıldız seç ve adını yaz.", "links": "Lütfen yoruma bağlantı ekleme.",
+                    "limited": "Buradan çok fazla yorum geldi. Lütfen bir saat sonra tekrar dene.",
+                    "error": "Yorum gönderilemedi. Lütfen daha sonra tekrar dene.",
+                    "note": "Adın, puanın ve yorumun burada herkese görünür. Her oyuna bir yorum; yeniden gönderirsen eskisinin yerine geçer.",
+                    "privacy": "Gizlilik Politikası"},
         "copy": "Kopyala", "copied": "Kopyalandı", "theme": "Açık ve koyu tema arasında geç",
         "form": {"name": "Adın", "email": "E-posta adresin", "message": "Mesajın", "send": "Mesajı gönder",
                  "sending": "Gönderiliyor...", "sent": "Teşekkürler! Mesajın yola çıktı, sana e-postayla döneceğim.",
@@ -410,6 +440,78 @@ def press_link(s, href):
     return f'<a class="press-link" href="{href}">{e(s["press_kit"])}</a>'
 
 
+def trailer(s, video, name):
+    # The thumbnail only; site.js swaps in the YouTube player (no-cookie domain) on hover or tap.
+    t = s["trailer"]
+    label = e(t['play'].format(name=name))
+    return f"""<div class="trailer" data-yt="{video}" data-title="{label}">
+      <button class="trailer-start" type="button" aria-label="{label}">
+        <img src="https://i.ytimg.com/vi/{video}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+        <span class="trailer-tag"><i aria-hidden="true"></i>{e(t['label'])}<small class="on-hover">{e(t['hover'])}</small><small class="on-touch">{e(t['tap'])}</small></span>
+      </button>
+    </div>"""
+
+
+SHARE_ICONS = {
+    "whatsapp": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>',
+    "x": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.5z"/></svg>',
+    "email": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    "copy": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+    "share": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
+}
+
+
+def share_links(s, name, path):
+    # Plain links work without JavaScript; on phones site.js puts the system share sheet first.
+    from urllib.parse import quote as _quote
+    quote = lambda value: _quote(value, safe="")
+    t = s["share"]
+    url = SITE + path
+    text = t["text"].format(name=name)
+    wa = "https://wa.me/?text=" + quote(f"{text}: {url}")
+    x = "https://twitter.com/intent/tweet?text=" + quote(text) + "&url=" + quote(url)
+    mail = "mailto:?subject=" + quote(t["subject"].format(name=name)) + "&body=" + quote(f"{text}: {url}")
+    return f"""<div class="share" data-url="{url}" data-title="{e(name)}" data-text="{e(text)}" data-done="{e(t['copied'])}">
+      <span class="share-label">{e(t['label'])}</span>
+      <button class="share-btn share-native" type="button" hidden>{SHARE_ICONS['share']}{e(t['share'])}</button>
+      <a class="share-btn" href="{e(wa)}" rel="noopener" target="_blank">{SHARE_ICONS['whatsapp']}WhatsApp</a>
+      <a class="share-btn" href="{e(x)}" rel="noopener" target="_blank">{SHARE_ICONS['x']}X</a>
+      <a class="share-btn" href="{e(mail)}">{SHARE_ICONS['email']}{e(t['email'])}</a>
+      <button class="share-btn share-copy" type="button">{SHARE_ICONS['copy']}<span>{e(t['copy'])}</span></button>
+    </div>"""
+
+
+def reviews(s, game_id, name):
+    # Filled in by site.js from /api/reviews (tools/server/reviews_server.py); stays hidden until the server answers.
+    t = s["reviews"]
+    privacy = "/page/privacy-policy" + ("-tr" if s["lang"] == "tr" else "")
+    texts = e(json.dumps({k: t[k] for k in ("none", "count", "count_one", "out_of", "star", "star_one", "sending", "new",
+                                           "updated", "held", "invalid", "links", "limited", "error")}, ensure_ascii=False))
+    stars = "".join(
+        f'<input type="radio" name="rating" value="{n}" id="rate-{game_id}-{n}">'
+        f'<label for="rate-{game_id}-{n}" title="{e(t["star_one"] if n == 1 else t["star"].format(n=n))}">'
+        f'<span class="sr">{e(t["star_one"] if n == 1 else t["star"].format(n=n))}</span></label>'
+        for n in range(5, 0, -1))
+    return f"""<section class="reviews" data-game="{game_id}" data-texts="{texts}" aria-label="{e(t['h'])}: {e(name)}" hidden>
+      <details>
+        <summary><span class="stars" aria-hidden="true"><i></i></span><b class="rv-avg"></b><span class="rv-count"></span><span class="rv-open">{e(t['open'])}</span></summary>
+        <div class="rv-body">
+          <ul class="rv-list"></ul>
+          <form class="review-form" action="/api/reviews" method="post" novalidate>
+            <input type="hidden" name="game" value="{game_id}"><input type="hidden" name="lang" value="{s['lang']}">
+            <label class="trap" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            <fieldset class="rate"><legend>{e(t['rating'])}</legend><div class="rate-stars">{stars}</div></fieldset>
+            <label>{e(t['name'])}<input type="text" name="name" maxlength="40" autocomplete="nickname" required></label>
+            <label>{e(t['text'])}<textarea name="text" rows="3" maxlength="600"></textarea></label>
+            <button class="btn btn-blast" type="submit">{e(t['send'])}</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <p class="form-note">{e(t['note'])} <a href="{privacy}">{e(t['privacy'])}</a></p>
+          </form>
+        </div>
+      </details>
+    </section>"""
+
+
 def game_card(s, g):
     t = g[s["lang"]]
     tags = "".join(f'<span class="tag">{e(x)}</span>' for x in t["tags"])
@@ -424,10 +526,13 @@ def game_card(s, g):
       <div><h3>{e(g['name'])}</h3><div class="tags">{tags}</div></div>
     </div>
     <p>{e(t['text'])}</p>
+    {trailer(s, g['trailer'], g['name'])}
     <ul class="stats">{stats}</ul>
     <div class="card-links">{play_button(s, g['url'], g['name'])}{press_link(s, g['press'])}</div>
+    {share_links(s, g['name'], s['prefix'] + '/#' + g['id'])}
   </div>
   <div class="shots" tabindex="0" aria-label="{e(g['name'])}">{shots}</div>
+  {reviews(s, g['id'], g['name'])}
 </article>"""
 
 
@@ -532,6 +637,7 @@ def home_page(s):
       <span class="label">{e(s['smash_label'])}</span>
       <h2>Bumper Brawl</h2>
       <p class="intro">{e(s['smash_intro'])}</p>
+      {trailer(s, BB_TRAILER, "Bumper Brawl")}
       <ul class="features">{features}</ul>
       <p class="guide-link"><a class="btn" href="{guide_path(s['lang'])}">{e(s['guide']['home_link'])}</a></p>
     </div>
@@ -545,7 +651,9 @@ def home_page(s):
       </div>
       <p class="note">{e(s['play_soon'])}</p>
       <p class="note">{press_link(s, "/bumperbrawl/press/")}</p>
+      {share_links(s, "Bumper Brawl", s['prefix'] + '/#bumperbrawl')}
     </aside>
+    {reviews(s, "bumperbrawl", "Bumper Brawl")}
   </div>
 </section>
 

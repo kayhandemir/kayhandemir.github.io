@@ -37,6 +37,10 @@
   --footer-text: #c7d3ea;
   --plus: #1f8a3a;
   --minus: #e23d2e;
+  /* Panels of the trailer, share and review blocks: frosted glass in the light theme, see-through in the dark one */
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-on-dark: rgba(255, 255, 255, 0.10);
+  --glass-blur: blur(10px) saturate(1.3);
 
   --font-display: "Bungee", "Arial Black", Impact, sans-serif;
   --font-body: "Rethink Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -75,6 +79,9 @@
     --footer-text: #a9b7d4;
     --plus: #4fd27f;
     --minus: #ff6b5e;
+    --glass: transparent;
+    --glass-on-dark: transparent;
+    --glass-blur: none;
     color-scheme: dark;
   }
 }
@@ -100,6 +107,9 @@
   --footer-text: #a9b7d4;
   --plus: #4fd27f;
   --minus: #ff6b5e;
+  --glass: transparent;
+  --glass-on-dark: transparent;
+  --glass-blur: none;
   color-scheme: dark;
 }
 
@@ -318,6 +328,106 @@ p { margin: 0; }
   .economy { margin-top: 70px; }
   .play-card { margin-top: 8px; }
 }
+
+/* ---------- Trailers (site.js swaps in the YouTube player on hover or tap) ---------- */
+.trailer {
+  position: relative; display: block; width: 100%; max-width: 480px; aspect-ratio: 16 / 9; padding: 0; overflow: hidden;
+  border: var(--border); border-radius: var(--radius); background: #000; color: var(--white);
+  box-shadow: 4px 4px 0 var(--shadow-c);
+}
+.trailer-start { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.smash .trailer { margin-top: 22px; border-color: var(--white); box-shadow: 6px 6px 0 var(--jeep); }
+.game.console .trailer { border-color: var(--console-edge); box-shadow: 4px 4px 0 #000; }
+.trailer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.trailer-start:hover img { transform: scale(1.04); }
+.trailer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.trailer-tag {
+  position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 8px;
+  background: var(--blast); color: var(--on-accent); border: 2px solid var(--ink); border-radius: 999px;
+  padding: 4px 12px 4px 6px; font-weight: 800; font-size: 14px; line-height: 1.1; text-align: left;
+}
+.trailer-tag i { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); position: relative; flex: none; }
+.trailer-tag i::after { content: ""; position: absolute; left: 8px; top: 6px; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent var(--blast); }
+.trailer-tag small { font-family: var(--font-mono); font-weight: 500; font-size: 11px; opacity: .85; }
+.trailer-tag .on-touch { display: none; }
+@media (hover: none) { .trailer-tag .on-hover { display: none; } .trailer-tag .on-touch { display: inline; } }
+/* While the muted preview plays, the empty button stays on top so a click starts it with sound; then it goes. */
+.trailer.is-playing .trailer-start { z-index: 1; }
+.trailer.is-playing .trailer-start img, .trailer.is-playing .trailer-tag { display: none; }
+.trailer.is-pinned .trailer-start { display: none; }
+.trailer-start:focus-visible { outline: 3px solid var(--blast); outline-offset: -6px; }
+
+/* ---------- Tell a friend ---------- */
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.share-label { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; margin-right: 4px; }
+.share-btn {
+  display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 700; color: inherit;
+  text-decoration: none; border: 2px solid currentColor; border-radius: 999px; padding: 5px 11px; cursor: pointer;
+}
+.share-btn svg { width: 15px; height: 15px; flex: none; }
+.share-btn:hover, .game.console .share-btn:hover { background: var(--blast); color: var(--on-accent); border-color: var(--ink); }
+.share-btn:focus-visible { outline: 3px solid var(--blast); outline-offset: 2px; }
+.share-btn[hidden] { display: none; }
+.share.is-native .share-btn:not(.share-native):not(.share-copy) { display: none; }
+.play-card .share { justify-content: center; margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--dash); }
+.play-card .share-label { flex-basis: 100%; margin: 0; }
+
+/* ---------- Reviews and ratings (filled in by site.js from /api/reviews) ---------- */
+.reviews { grid-column: 1 / -1; border-top: 2px dashed color-mix(in srgb, currentColor 35%, transparent); padding-top: 14px; }
+.smash .reviews { color: var(--white); }
+.reviews summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; cursor: pointer; list-style: none; font-weight: 700; }
+.reviews summary::-webkit-details-marker { display: none; }
+.stars { position: relative; display: inline-block; font-size: 20px; line-height: 1; letter-spacing: 2px; color: color-mix(in srgb, currentColor 30%, transparent); }
+.stars::before { content: "★★★★★"; }
+.stars i { position: absolute; inset: 0 auto 0 0; overflow: hidden; white-space: nowrap; color: var(--sun); width: var(--fill, 0%); }
+.stars i::before { content: "★★★★★"; -webkit-text-stroke: 1px var(--ink); }
+.rv-avg { font-family: var(--font-mono); font-size: 18px; font-variant-numeric: tabular-nums; }
+.rv-count { font-family: var(--font-mono); font-size: 13px; font-weight: 500; opacity: .8; }
+.rv-open { margin-left: auto; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.rv-open::after { content: " ▾"; }
+.reviews details[open] .rv-open::after { content: " ▴"; }
+.rv-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px 28px; margin-top: 14px; align-items: start; }
+.rv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-height: 360px; overflow-y: auto; }
+.rv-list li { border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 10px; padding: 8px 12px; }
+.rv-list li, .review-form input[type=text], .review-form textarea, .share-btn {
+  background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+/* On the dark Bumper Brawl band and the Color Blocks card the glass is a light tint, so white text stays readable. */
+.smash .rv-list li, .smash .review-form input[type=text], .smash .review-form textarea,
+.game.console .rv-list li, .game.console .review-form input[type=text], .game.console .review-form textarea, .game.console .share-btn {
+  background: var(--glass-on-dark);
+}
+.rv-list .rv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; }
+.rv-list .stars { font-size: 14px; }
+.rv-list time { font-family: var(--font-mono); font-size: 12px; opacity: .7; margin-left: auto; }
+.rv-list p { margin: 4px 0 0; font-size: 15px; overflow-wrap: anywhere; white-space: pre-line; }
+.rv-list .rv-none { border-style: dashed; opacity: .85; }
+.review-form { display: grid; gap: 10px; }
+.review-form label { display: grid; gap: 4px; font-weight: 700; font-size: 14px; }
+.review-form input[type=text], .review-form textarea {
+  font: inherit; font-weight: 400; color: inherit; width: 100%;
+  border: 2px solid color-mix(in srgb, currentColor 60%, transparent); border-radius: 10px; padding: 8px 10px;
+}
+.review-form input:focus, .review-form textarea:focus { outline: 3px solid var(--blast); outline-offset: 1px; }
+.review-form textarea { resize: vertical; min-height: 76px; }
+.review-form button { justify-self: start; font: inherit; font-weight: 800; }
+.review-form button:disabled { opacity: .6; cursor: wait; }
+.review-form .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.review-form .form-note { color: inherit; opacity: .8; }
+.review-form .form-note a { color: inherit; }
+.smash .review-form .form-status.is-ok, .game.console .review-form .form-status.is-ok { color: #6ee58a; }
+.smash .review-form .form-status.is-error, .game.console .review-form .form-status.is-error { color: #ff8a7e; }
+.rate { border: 0; margin: 0; padding: 0; }
+.rate legend { font-weight: 700; font-size: 14px; padding: 0; margin-bottom: 2px; }
+/* Stars in reverse order so "this one and the ones before it" light up with the ~ selector. */
+.rate-stars { display: inline-flex; flex-direction: row-reverse; }
+.rate-stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rate-stars label { cursor: pointer; font-size: 30px; line-height: 1; padding: 0 2px; color: color-mix(in srgb, currentColor 30%, transparent); }
+.rate-stars label::before { content: "★"; }
+.rate-stars input:checked ~ label, .rate-stars label:hover, .rate-stars label:hover ~ label { color: var(--sun); }
+.rate-stars input:focus-visible + label { outline: 3px solid var(--blast); outline-offset: 1px; border-radius: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 720px) { .rv-body { grid-template-columns: 1fr; } .rv-open { margin-left: 0; flex-basis: 100%; } }
 
 /* ---------- About ---------- */
 .about .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }

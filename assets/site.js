@@ -205,3 +205,191 @@
   if (open) open.addEventListener("click", function () { bar.hidden = false; });
   if (read() !== "granted" && read() !== "denied") bar.hidden = false;
 })();
+
+// Trailers: the thumbnail turns into the YouTube player (no-cookie domain) while the mouse rests on it, muted, and
+// stops when the mouse leaves. A click or tap starts it with sound and controls, and then it stays.
+(function () {
+  var trailers = document.querySelectorAll(".trailer[data-yt]");
+  if (!trailers.length) return;
+  var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var play = function (box, withSound) {
+    var id = box.getAttribute("data-yt");
+    var old = box.querySelector("iframe");
+    if (old) old.remove();
+    var frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&modestbranding=1" +
+      (withSound ? "&mute=0" : "&mute=1&controls=0&loop=1&playlist=" + id);
+    frame.title = box.getAttribute("data-title");
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    box.appendChild(frame);
+    box.classList.add("is-playing");
+  };
+  var stop = function (box) {
+    var frame = box.querySelector("iframe");
+    if (frame) frame.remove();
+    box.classList.remove("is-playing");
+  };
+  Array.prototype.forEach.call(trailers, function (box) {
+    var timer = 0;
+    if (canHover) {
+      box.addEventListener("mouseenter", function () {
+        if (box.classList.contains("is-pinned")) return;
+        timer = setTimeout(function () { play(box, false); }, 250);  // not for a mouse that only passes over
+      });
+      box.addEventListener("mouseleave", function () {
+        clearTimeout(timer);
+        if (!box.classList.contains("is-pinned")) stop(box);
+      });
+    }
+    box.querySelector(".trailer-start").addEventListener("click", function () {
+      clearTimeout(timer);
+      box.classList.add("is-pinned");
+      play(box, true);
+    });
+  });
+})();
+
+// Tell a friend: on phones the system share sheet comes first; everywhere a button copies the link.
+(function () {
+  var blocks = document.querySelectorAll(".share");
+  if (!blocks.length) return;
+  var touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  Array.prototype.forEach.call(blocks, function (block) {
+    var url = block.getAttribute("data-url");
+    var native = block.querySelector(".share-native");
+    if (navigator.share && touch) {
+      native.hidden = false;
+      block.classList.add("is-native");
+      native.addEventListener("click", function () {
+        navigator.share({ title: block.getAttribute("data-title"), text: block.getAttribute("data-text"), url: url })
+          .catch(function () {});
+      });
+    }
+    var copy = block.querySelector(".share-copy");
+    var label = copy.querySelector("span");
+    var text = label.textContent;
+    copy.addEventListener("click", function () {
+      var done = function () {
+        label.textContent = block.getAttribute("data-done");
+        setTimeout(function () { label.textContent = text; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { window.prompt("", url); });
+      } else {
+        window.prompt("", url);
+      }
+    });
+  });
+})();
+
+// Reviews and star ratings: one request to /api/reviews (tools/server/reviews_server.py) fills every game's block.
+// The blocks stay hidden when the server doesn't answer.
+(function () {
+  var blocks = document.querySelectorAll(".reviews[data-game]");
+  if (!blocks.length || !window.fetch) return;
+  var lang = document.documentElement.lang === "tr" ? "tr-TR" : "en-GB";
+  var fmt = function (template, values) {
+    return template.replace(/\{(\w+)\}/g, function (_, key) { return values[key]; });
+  };
+  var starsHtml = function (value) {
+    var span = document.createElement("span");
+    span.className = "stars";
+    span.setAttribute("aria-hidden", "true");
+    var fill = document.createElement("i");
+    fill.style.setProperty("--fill", (value / 5 * 100) + "%");
+    span.appendChild(fill);
+    return span;
+  };
+  var render = function (block, data) {
+    var texts = JSON.parse(block.getAttribute("data-texts"));
+    var avg = data.count ? data.average.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : "";
+    block.querySelector("summary .stars i").style.setProperty("--fill", (data.count ? data.average / 5 * 100 : 0) + "%");
+    var avgEl = block.querySelector(".rv-avg");
+    avgEl.textContent = avg;
+    avgEl.title = data.count ? fmt(texts.out_of, { avg: avg }) : "";
+    block.querySelector(".rv-count").textContent = data.count === 1 ? texts.count_one :
+      data.count ? fmt(texts.count, { n: data.count.toLocaleString(lang) }) : "";
+    var list = block.querySelector(".rv-list");
+    list.textContent = "";
+    if (!data.reviews.length) {
+      var none = document.createElement("li");
+      none.className = "rv-none";
+      none.textContent = texts.none;
+      list.appendChild(none);
+    }
+    data.reviews.forEach(function (r) {
+      var li = document.createElement("li");
+      var head = document.createElement("div");
+      head.className = "rv-head";
+      var stars = starsHtml(r.rating);
+      var name = document.createElement("b");
+      name.textContent = r.name;
+      var label = document.createElement("span");
+      label.className = "sr";
+      label.textContent = r.rating === 1 ? texts.star_one : fmt(texts.star, { n: r.rating });
+      var when = document.createElement("time");
+      var date = new Date(r.time * 1000);
+      when.dateTime = date.toISOString();
+      when.textContent = date.toLocaleDateString(lang, { day: "numeric", month: "short", year: "numeric" });
+      head.appendChild(stars); head.appendChild(label); head.appendChild(name); head.appendChild(when);
+      li.appendChild(head);
+      if (r.text) {
+        var p = document.createElement("p");
+        p.textContent = r.text;
+        li.appendChild(p);
+      }
+      list.appendChild(li);
+    });
+    block.hidden = false;
+  };
+  var load = function () {
+    return fetch("/api/reviews", { cache: "no-cache" })
+      .then(function (response) { if (!response.ok) throw new Error(response.status); return response.json(); })
+      .then(function (body) {
+        Array.prototype.forEach.call(blocks, function (block) {
+          var data = body.games && body.games[block.getAttribute("data-game")];
+          if (data) render(block, data);
+        });
+      });
+  };
+  load().catch(function () {});
+
+  Array.prototype.forEach.call(blocks, function (block) {
+    var form = block.querySelector(".review-form");
+    var status = form.querySelector(".form-status");
+    var button = form.querySelector("button[type=submit]");
+    var say = function (key, isError) {
+      status.textContent = JSON.parse(block.getAttribute("data-texts"))[key];
+      status.className = "form-status" + (isError ? " is-error" : " is-ok");
+    };
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var data = {};
+      Array.prototype.forEach.call(form.elements, function (field) {
+        if (!field.name || (field.type === "radio" && !field.checked)) return;
+        data[field.name] = field.value;
+      });
+      data.rating = parseInt(data.rating || "0", 10);
+      if (!data.rating || !(data.name || "").trim()) { say("invalid", true); return; }
+      button.disabled = true;
+      say("sending", false);
+      fetch(form.getAttribute("action"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+        .then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (body) {
+            if (response.ok) {
+              say(body.result === "updated" ? "updated" : body.result === "held" ? "held" : "new", false);
+              form.querySelector("textarea").value = "";
+              return load().catch(function () {});
+            }
+            if (response.status === 429) say("limited", true);
+            else if (body.error === "links") say("links", true);
+            else if (response.status === 400) say("invalid", true);
+            else say("error", true);
+          });
+        })
+        .catch(function () { say("error", true); })
+        .then(function () { button.disabled = false; });
+    });
+  });
+})();
