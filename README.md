@@ -104,3 +104,16 @@ To update the handler: copy the file to `/opt/ukgames-reviews/` and `systemctl r
 Each game shows its YouTube trailer (ids in `tools/build.py`: `trailer` in `GAMES`, `BB_TRAILER`). Only the thumbnail
 loads with the page; `site.js` puts in the youtube-nocookie player muted while the mouse rests on it and with sound
 after a click or tap.
+
+## Page caching
+
+HTML pages are sent with `Cache-Control: no-cache`, so browsers ask the server before showing a page they kept
+and a deploy shows at once (an unchanged page costs only a short 304 answer). Without it, browsers kept pages
+for a while on their own guess and showed the version from before the last deploy. CSS, JS and images keep
+their headers: their URLs carry a content hash (`?v=...`) and change with every edit.
+
+    bash tools/server/html_no_cache.sh            # install, or write the same file again
+    bash tools/server/html_no_cache.sh --remove   # take it out
+
+The script writes `/etc/nginx/conf.d/ukgames-html-cache.conf`, tests and reloads nginx, then checks the live
+headers; if anything fails it removes the file again.
