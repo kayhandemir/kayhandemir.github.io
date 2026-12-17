@@ -52,7 +52,8 @@ To update the handler: copy the file to `/opt/ukgames-stats/` and `systemctl res
 
 ## Reviews and ratings
 
-`tools/server/reviews_server.py` runs on the VPS as `ukgames-reviews.service` (127.0.0.1:8083, behind nginx at
+`tools/server/reviews_server.py` runs on the VPS as `ukgames-reviews.service` (127.0.0.1, on the first free port from
+8083 that the install script found, kept as `REVIEWS_PORT` in `/etc/ukgames-reviews.env`; behind nginx at
 `/api/reviews`). Every game card and the Bumper Brawl section show the average, the newest reviews and a form
 (`site.js`); the blocks stay hidden while `/api/reviews` doesn't answer. Reviews are in
 `/var/lib/ukgames-reviews/reviews.db` (SQLite). One review per visitor and game: a keyed hash of the IP and the game
@@ -91,7 +92,7 @@ systemctl daemon-reload && systemctl enable --now ukgames-reviews
 and in the site's nginx server block, next to `/api/contact`:
 
 ```
-location = /api/reviews { proxy_pass http://127.0.0.1:8083; proxy_set_header X-Real-IP $remote_addr; client_max_body_size 16k; }
+location = /api/reviews { proxy_pass http://127.0.0.1:<REVIEWS_PORT>; proxy_set_header X-Real-IP $remote_addr; client_max_body_size 16k; }
 ```
 
 Then `nginx -t && systemctl reload nginx`. Manage reviews with

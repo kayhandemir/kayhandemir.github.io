@@ -28,12 +28,27 @@ if [ ! -f /etc/ukgames-reviews.env ]; then
   printf '# REVIEWS_MODERATION=hold keeps new reviews hidden until you show them.\n' > /etc/ukgames-reviews.env
 fi
 
-# 2. The systemd service (created once).
-if [ ! -f "$UNIT" ]; then
-  if ss -ltn | grep -q '127.0.0.1:8083 '; then
-    echo "Port 8083 is already used by another program; stopping without changes to the service." >&2
-    exit 1
+# 2. The port: picked once from 8083-8099 (the first one nothing listens on) and kept in the env file.
+PORT=$(sed -n 's/^REVIEWS_PORT=\([0-9]*\)$/\1/p' /etc/ukgames-reviews.env | tail -1)
+if [ -z "$PORT" ]; then
+  if [ -f "$UNIT" ]; then
+    PORT=8083  # installed before the port was kept in the env file
+  else
+    LISTENING=$(ss -ltnH | awk '{print $4}')
+    for p in $(seq 8083 8099); do
+      if ! grep -qE "[:.]$p\$" <<< "$LISTENING"; then PORT=$p; break; fi
+    done
+    if [ -z "$PORT" ]; then
+      echo "Ports 8083-8099 are all in use; stopping without changes to the service." >&2
+      exit 1
+    fi
   fi
+  printf 'REVIEWS_PORT=%s\n' "$PORT" >> /etc/ukgames-reviews.env
+fi
+echo "Reviews service port: $PORT"
+
+# 3. The systemd service (created once).
+if [ ! -f "$UNIT" ]; then
   cat > "$UNIT" <<'SERVICE'
 [Unit]
 Description=ukgames.games reviews
@@ -53,19 +68,19 @@ SERVICE
 fi
 systemctl restart ukgames-reviews
 sleep 1
-if ! curl -fsS http://127.0.0.1:8083/api/reviews > /dev/null; then
+if ! curl -fsS "http://127.0.0.1:$PORT/api/reviews" > /dev/null; then
   echo "The reviews service didn't answer. Its last log lines:" >&2
   journalctl -u ukgames-reviews -n 20 --no-pager >&2
   exit 1
 fi
 echo "Reviews service is running."
 
-# 3. nginx: /api/reviews goes to the service. The location block lives in its own snippet, included right before
+# 4. nginx: /api/reviews goes to the service. The location block lives in its own snippet, included right before
 #    the /api/contact block in the site's server block.
-cat > "$SNIPPET" <<'NGINX'
+cat > "$SNIPPET" <<NGINX
 location = /api/reviews {
-    proxy_pass http://127.0.0.1:8083;
-    proxy_set_header X-Real-IP $remote_addr;
+    proxy_pass http://127.0.0.1:$PORT;
+    proxy_set_header X-Real-IP \$remote_addr;
     client_max_body_size 16k;
 }
 NGINX
