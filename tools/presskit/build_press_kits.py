@@ -327,20 +327,25 @@ def page(cfg, cards, full, web, poster, dur, vsize, zip_all, zip_img):
   * {{ box-sizing:border-box; }}
   body {{ margin:0; background:var(--bg); color:var(--text); font:16px/1.5 "Rethink Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }}
   .site-header {{ position:sticky; top:0; z-index:20; background:rgba(13,19,34,.92); backdrop-filter:blur(8px); border-bottom:3px solid #04070e; }}
-  .site-header .wrap {{ max-width:1160px; margin:0 auto; padding:0 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; min-height:68px; }}
+  .site-header .wrap {{ max-width:1160px; margin:0 auto; padding:0 16px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; min-height:68px; }}
+  .site-header .nav {{ margin-left:auto; }}
   .wordmark {{ display:inline-flex; align-items:center; gap:3px; font-family:var(--font-display); font-size:22px; line-height:1; text-decoration:none; color:var(--text); }}
   .wordmark b {{ font-weight:400; background:var(--text); color:var(--bg); padding:5px 6px 3px; border-radius:3px; }}
   .nav {{ display:flex; flex-wrap:wrap; align-items:center; gap:6px clamp(10px, 2.2vw, 26px); }}
   .nav a {{ color:var(--text); text-decoration:none; font-weight:700; font-size:15px; }}
   .nav a:hover {{ color:var(--blast); }}
-  .lang {{ font-family:var(--font-mono); font-size:13px; font-weight:500; letter-spacing:.06em; border:2px solid var(--line); border-radius:999px; padding:4px 10px; }}
+  .lang {{ font-family:var(--font-mono); font-size:13px; font-weight:500; letter-spacing:.06em; border:2px solid var(--line); border-radius:999px; padding:4px 10px; color:var(--text); text-decoration:none; }}
   .lang:hover {{ background:var(--text); color:var(--bg) !important; }}
-  @media (max-width:560px) {{ .site-header {{ position:static; }} .site-header .wrap {{ padding:10px 16px; }} .nav a {{ font-size:14px; }} }}
+  /* Phones: logo and TR on the first row, the menu on one row under them (it scrolls sideways if it ever has to). */
+  @media (max-width:560px) {{ .site-header {{ position:static; }} .site-header .wrap {{ padding:10px 16px; }}
+    .site-header .nav {{ order:3; flex:1 1 100%; margin-left:0; flex-wrap:nowrap; overflow-x:auto; gap:16px; padding-bottom:2px; }}
+    .site-header .lang {{ margin-left:auto; }} .nav a {{ font-size:14px; white-space:nowrap; }} }}
   .kits {{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:26px; font-size:14px; color:var(--muted); }}
   .kits a {{ color:var(--text); text-decoration:none; border:2px solid var(--line); border-radius:999px; padding:3px 12px; }}
   .kits a:hover {{ border-color:var(--accent); }}
   .kits a[aria-current] {{ background:var(--accent); border-color:var(--accent); color:#14161c; font-weight:700; }}
-  main {{ max-width:1100px; margin:0 auto; padding:28px 16px 64px; }}
+  @media (max-width:560px) {{ .kits > span {{ flex-basis:100%; }} .kits a {{ font-size:13px; padding:3px 10px; }} }}
+  main {{ max-width:1160px; margin:0 auto; padding:28px 16px 64px; }}  /* same width as the header, so the edges line up */
   .intro {{ display:flex; flex-wrap:wrap; align-items:center; gap:24px; margin-bottom:20px; }}
   .intro img {{ width:180px; height:auto; border-radius:16px; }}
   .intro > div {{ flex:1 1 320px; }}
@@ -348,13 +353,15 @@ def page(cfg, cards, full, web, poster, dur, vsize, zip_all, zip_img):
   h2 {{ margin:36px 0 14px; font-size:21px; }}
   p {{ color:var(--muted); margin:6px 0 0; }}
   a {{ color:var(--accent); }}
-  dl {{ display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:4px 20px; margin:14px 0 0; font-size:14px; }}
+  dl {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:4px 20px; margin:14px 0 0; font-size:14px; }}
   dt {{ color:var(--muted); }}
   dd {{ margin:0 0 6px; }}
   .links {{ margin-top:10px; font-size:15px; }}
+  .links a, .vmeta a {{ white-space:nowrap; }}  /* a link never breaks in the middle */
   .buttons {{ display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 6px; }}
   .btn {{ display:inline-block; padding:10px 18px; border-radius:8px; background:var(--accent); color:#14161c; font-weight:700; text-decoration:none; }}
   .btn.alt {{ background:transparent; color:var(--accent); border:2px solid var(--accent); padding:8px 16px; }}
+  @media (max-width:560px) {{ .buttons .btn {{ flex:1 1 100%; text-align:center; }} .intro img {{ width:140px; }} }}
   video {{ display:block; width:100%; aspect-ratio:{vsize[0]}/{vsize[1]}; background:#000; border-radius:10px; }}
   .vmeta {{ font-size:14px; margin-top:8px; }}
   .grid {{ display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:16px; }}
@@ -373,12 +380,12 @@ def page(cfg, cards, full, web, poster, dur, vsize, zip_all, zip_img):
     <a class="wordmark" href="/" aria-label="UKGames home">UK<b>GAMES</b></a>
     <nav class="nav" aria-label="Main">
       <a href="/#games">Games</a><a href="/#bumperbrawl">Bumper Brawl</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/guide/">Guide</a>
-      <a class="lang" href="/tr/" hreflang="tr" lang="tr" title="Türkçe">TR</a>
     </nav>
+    <a class="lang" href="/tr/" hreflang="tr" lang="tr" title="Türkçe">TR</a>
   </div>
 </header>
 <main>
-  <nav class="kits" aria-label="Press kits">Press kits: {kits}</nav>
+  <nav class="kits" aria-label="Press kits"><span>Press kits:</span> {kits}</nav>
   <div class="intro">
     <img src="{e(cfg['logo'])}" alt="{e(name)} logo">
     <div>
