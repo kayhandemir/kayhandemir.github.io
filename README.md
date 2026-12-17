@@ -59,7 +59,15 @@ To update the handler: copy the file to `/opt/ukgames-stats/` and `systemctl res
 recognises the visitor, and sending again replaces the old review. Reviews with links are turned away.
 They show at once; `REVIEWS_MODERATION=hold` in `/etc/ukgames-reviews.env` keeps new ones hidden until shown.
 
-Install (once), as root on the VPS:
+Install or update it from a computer that can deploy the site (same SSH key as `deploy.sh`):
+
+```
+bash tools/server/install_reviews.sh
+```
+
+It copies `reviews_server.py`, creates and starts the service, and includes
+`/etc/nginx/snippets/ukgames-reviews.conf` right before the `/api/contact` block of the site's nginx file (the old file
+stays next to it as `*.before-reviews`; if `nginx -t` fails it is put back). By hand, as root on the VPS:
 
 ```
 mkdir -p /opt/ukgames-reviews /var/lib/ukgames-reviews
