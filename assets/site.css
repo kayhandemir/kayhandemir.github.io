@@ -178,6 +178,11 @@ p { margin: 0; }
 }
 .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow-c); }
 .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow-c); }
+/* Hit area: the hard shadow (4px, 6px on hover) is part of the button's look and the button lifts 2px on hover,
+   so an invisible layer covers the shadow and the resting spot; otherwise clicks on the lower edge miss the link.
+   Insets count from inside the 3px border. */
+.btn { position: relative; }
+.btn::after { content: ""; position: absolute; inset: -5px -9px -9px -5px; border-radius: inherit; }
 .btn-blast { background: var(--blast); color: var(--on-accent); }
 .btn-play { background: var(--play-bg); color: var(--play-fg); box-shadow: 4px 4px 0 var(--blast); }
 .btn-play:hover { box-shadow: 6px 6px 0 var(--blast); }
