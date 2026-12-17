@@ -67,8 +67,8 @@ bash tools/server/install_reviews.sh
 ```
 
 It copies `reviews_server.py`, creates and starts the service, and includes
-`/etc/nginx/snippets/ukgames-reviews.conf` right before the `/api/contact` block of the site's nginx file (the old file
-stays next to it as `*.before-reviews`; if `nginx -t` fails it is put back). By hand, as root on the VPS:
+`/etc/nginx/snippets/ukgames-reviews.conf` right before the `/api/contact` block of the site's nginx file (a copy of the
+old file goes to `/var/backups/ukgames-nginx/`; if `nginx -t` fails it is put back). By hand, as root on the VPS:
 
 ```
 mkdir -p /opt/ukgames-reviews /var/lib/ukgames-reviews

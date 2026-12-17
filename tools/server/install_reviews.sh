@@ -84,6 +84,13 @@ location = /api/reviews {
     client_max_body_size 16k;
 }
 NGINX
+# Backups go outside the folders nginx reads: a copy inside sites-enabled is loaded as a second site. The first
+# version of this script left one there; move it out.
+BACKUP_DIR=/var/backups/ukgames-nginx
+install -d "$BACKUP_DIR"
+for old in /etc/nginx/sites-enabled/*.before-reviews /etc/nginx/conf.d/*.before-reviews; do
+  if [ -e "$old" ]; then mv "$old" "$BACKUP_DIR/"; echo "Moved the old backup $old to $BACKUP_DIR."; fi
+done
 if grep -rqs 'ukgames-reviews.conf' /etc/nginx/sites-enabled /etc/nginx/conf.d; then
   echo "nginx already includes the reviews block."
   nginx -t
@@ -95,7 +102,8 @@ else
     exit 1
   fi
   CONF=$(readlink -f "$CONF")
-  cp "$CONF" "$CONF.before-reviews"
+  BACKUP="$BACKUP_DIR/$(basename "$CONF").$(date +%Y%m%d-%H%M%S)"
+  cp "$CONF" "$BACKUP"
   python3 - "$CONF" <<'PY'
 import re
 import sys
@@ -109,12 +117,12 @@ for line in lines:
 open(path, "w").write("\n".join(out))
 PY
   if ! nginx -t; then
-    cp "$CONF.before-reviews" "$CONF"
+    cp "$BACKUP" "$CONF"
     rm -f "$SNIPPET"
     echo "nginx didn't accept the change; $CONF is back as it was." >&2
     exit 1
   fi
-  echo "Added the reviews block to $CONF (the old file is $CONF.before-reviews)."
+  echo "Added the reviews block to $CONF (the old file is $BACKUP)."
 fi
 systemctl reload nginx
 REMOTE
