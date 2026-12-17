@@ -609,7 +609,7 @@ def home_page(s):
       <p class="lede">{e(s['lede'])}</p>
       <div class="actions">
         <a class="btn btn-blast" href="#games">{e(s['cta_games'])}</a>
-        <a class="btn" href="#bumperbrawl">{e(s['cta_smash'])}</a>
+        <a class="btn" href="#play-bumperbrawl">{e(s['cta_smash'])}</a>
       </div>
       <div class="hero-facts">{facts}</div>
     </div>
@@ -641,7 +641,7 @@ def home_page(s):
       <ul class="features">{features}</ul>
       <p class="guide-link"><a class="btn" href="{guide_path(s['lang'])}">{e(s['guide']['home_link'])}</a></p>
     </div>
-    <aside class="economy play-card">
+    <aside class="economy play-card" id="play-bumperbrawl">
       <img class="cover" src="{asset_url('/img/bumperbrawl-square.jpg')}" alt="{e(s['cover_alt'])}" width="420" height="420" loading="lazy">
       <h3>{e(s['play_h'])}</h3>
       <div class="play-links">
